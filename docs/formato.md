@@ -36,6 +36,6 @@ Compactado com gzip. Números em **varint** (7 bits por byte, os menos significa
    - quantidade de pontos (varint);
    - para cada ponto, a diferença de latitude e de longitude, em graus × 100.000, para o ponto anterior **do arquivo** (o primeiro parte de 0, 0).
 
-A precisão é de cerca de 1 m; as linhas são simplificadas com folga de 5 m, **menos nos cruzamentos**: ruas que se encontram têm um ponto com a mesma coordenada, e com isso dá para calcular distâncias pelas ruas. O arquivo não traz restrições de conversão: serve para uma noção de distância, não para navegar. Nomes com mais de 80 caracteres são cortados.
+A precisão é de cerca de 1 m; as linhas são simplificadas com folga de 5 m, **menos nos cruzamentos**: ruas que se encontram têm um ponto com a mesma coordenada, e com isso dá para calcular distâncias pelas ruas. O arquivo não traz restrições de conversão: serve para uma noção de distância, não para navegar. Para escolher o caminho, use a [rota pelas vias principais](rotas.md) (validada em 23/12/2026; passo a passo em [rotas-no-app.md](rotas-no-app.md)), nunca o caminho mais curto. Nomes com mais de 80 caracteres são cortados.
 
 Mudança incompatível = novo prefixo (`/v2/`) e nova marca no começo do arquivo.

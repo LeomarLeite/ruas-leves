@@ -11,6 +11,7 @@ Ter **o próprio mapa de ruas**: arquivos pequenos por município, que qualquer 
 5. **O formato não depende da fonte:** ler a origem e gravar os arquivos são partes separadas.
 6. **Download gratuito** e código sob MPL 2.0.
 7. **Nunca substituir arquivos bons por piores:** conferir o resumo da geração antes de publicar.
+8. **Rota pela referência:** projetos novos usam `referencia/dart/rotas.dart` (vias principais, sem asfalto só sem outro jeito), nunca o caminho mais curto.
 
 ## ▶ Próximo passo
 **1. Primeiro pacote do Brasil na aba Releases.**
@@ -24,10 +25,12 @@ Ter **o próprio mapa de ruas**: arquivos pequenos por município, que qualquer 
 | 4 | Testes automáticos no GitHub | os testes rodam a cada envio | a fazer |
 | 5 | Avisar quando houver mudança | um comando (ou tarefa agendada) diz se a origem mudou, sem baixar tudo | a fazer |
 | 6 | Retomar download interrompido | continuar mesmo depois de fechar o programa | a fazer |
-| 7 | Pendências dos dados | Afuá (PA) sem arquivo investigado; termos de uso da base do IBGE conferidos | a fazer |
+| 7 | Pendências dos dados | Afuá (PA) sem arquivo investigado; termos de uso da base do IBGE conferidos | a fazer. Consulta de 23/12/2026: a pasta de Localidades do IBGE não traz licença (só "arquivos públicos"); falta confirmar a regra de reutilização antes de distribuir a tabela de municípios |
 | 8 | Divulgação | tópicos no repositório e doações pelo GitHub Sponsors (o download segue grátis) | a fazer |
 | 9 | Fontes independentes | leitor da origem separado do gravador, com a fonte atual sem mudança no resultado | a fazer |
 | 10 | Segunda fonte | avaliar licença e qualidade (ex.: Faces de Logradouros do IBGE, Overture Maps) e comparar com a atual | depende da 9 |
+| 11 | Rota pelas vias principais | validada num app; referência com testes e guia de uso no repositório | **pronta em 23/12/2026** ([docs/rotas.md](docs/rotas.md), [docs/rotas-no-app.md](docs/rotas-no-app.md), `referencia/dart/`); é o padrão dos projetos novos |
+| 12 | Ruas ruins ou fechadas | marcar via particular no arquivo; app leva o aviso de rua ruim ao OpenStreetMap | proposta em 23/12/2026, esperando decisão |
 
 ## Rotina de atualização (quando as etapas 1 a 3 estiverem prontas)
 1. `python ferramentas/atualizar.py tabela/municipios.json extratos saida`

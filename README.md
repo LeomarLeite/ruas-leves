@@ -43,6 +43,13 @@ Não há: são ferramentas de linha de comando, e o resultado são arquivos est�
 ## Usar no seu app
 Os endereços e o formato estão em [docs/formato.md](docs/formato.md); [ferramentas/ler.py](ferramentas/ler.py) é um leitor de referência sem dependências.
 
+### Traçar rotas: este é o padrão para projetos novos
+A rota pelas vias principais, com até 3 opções e tempo estimado, foi validada em 23/12/2026 num app, no celular. **Projetos novos usam a implementação de referência ([referencia/dart/rotas.dart](referencia/dart/rotas.dart), com testes) e nunca o caminho mais curto**, que corta por rua local e por trecho sem asfalto.
+
+- Como funciona a regra, com as medições: [docs/rotas.md](docs/rotas.md)
+- Passo a passo para um app novo, erros e recomendações de tela: [docs/rotas-no-app.md](docs/rotas-no-app.md)
+- Testes da referência: `dart run referencia/dart/rotas_test.dart`
+
 ## Contribuir
 - **Rua faltando ou errada?** Corrija no [OpenStreetMap](https://www.openstreetmap.org): a correção chega a todos na geração seguinte.
 - **Melhoria no gerador?** Abra um pull request.
