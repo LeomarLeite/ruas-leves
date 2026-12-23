@@ -10,4 +10,7 @@ Em resumo (o texto da licença é o que vale):
 
 Se você tem dados próprios (preços, lojas, cadastros), mantenha-os **separados** destes arquivos, sem misturar nem cruzar as bases, e consulte as [orientações da OpenStreetMap Foundation](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Collective_Database_Guideline_Guideline). Isto não é aconselhamento jurídico.
 
+## Tabela de municípios
+A tabela [tabela/municipios.json](tabela/municipios.json) (código, nome, estado e posição da sede de cada município) é derivada da base "Localidades do Brasil" do IBGE, dados públicos. **Fonte: IBGE, Localidades do Brasil (2022).** Ela não é coberta pela licença do código nem pela ODbL.
+
 A licença MPL 2.0 deste repositório vale para o **código**, não para os dados.

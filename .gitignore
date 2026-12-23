@@ -2,7 +2,8 @@
 extratos/
 saida/
 publicacao/
-tabela/
+tabela/*
+!tabela/municipios.json
 *.pbf
 *.gpkg
 *.zip
