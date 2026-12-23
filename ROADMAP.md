@@ -19,7 +19,7 @@ Ter **o próprio mapa de ruas**: arquivos pequenos por município, que qualquer 
 ## Etapas
 | # | Etapa | Pronto quando | Situação |
 |---|---|---|---|
-| 1 | Pacote do Brasil nas Releases | geração completa, assinada, conferida e anexada, com o aviso da licença | a fazer |
+| 1 | Pacote do Brasil nas Releases | geração completa, assinada, conferida e anexada, com o aviso da licença | geração de 23/12/2026 pronta (5.570 municípios, sem perda de ruas); faltam assinar, publicar e anexar à Release |
 | 2 | Proteger arquivos completos | gerar uma região só não troca um município completo por um parcial; teste cobrindo | a fazer |
 | 3 | Atualização real de ponta a ponta | `atualizar.py` testado baixando as cinco regiões; publicação real conferida | a fazer |
 | 4 | Testes automáticos no GitHub | os testes rodam a cada envio | a fazer |
@@ -32,11 +32,8 @@ Ter **o próprio mapa de ruas**: arquivos pequenos por município, que qualquer 
 | 11 | Rota pelas vias principais | validada num app; referência com testes e guia de uso no repositório | **pronta em 23/12/2026** ([docs/rotas.md](docs/rotas.md), [docs/rotas-no-app.md](docs/rotas-no-app.md), `referencia/dart/`); é o padrão dos projetos novos |
 | 12 | Ruas ruins ou fechadas | marcar via particular no arquivo; app leva o aviso de rua ruim ao OpenStreetMap | proposta em 23/12/2026, esperando decisão |
 
-## Rotina de atualização (quando as etapas 1 a 3 estiverem prontas)
-1. `python ferramentas/atualizar.py tabela/municipios.json extratos saida`
-2. Conferir o resumo: cidades novas, alteradas, sem arquivo e as que perderam muitas ruas.
-3. `node ferramentas/assinar.mjs assinar saida` e depois `conferir`.
-4. Publicar (veja [publicar/](publicar/)) e anexar o pacote a uma nova Release.
+## Rotina de atualização
+Um programa faz tudo, perguntando antes de assinar e de publicar: `python ferramentas/atualizar_tudo.py` ([docs/atualizacao.md](docs/atualizacao.md)). Ele baixa e gera, compara com a geração anterior, assina e confere, monta o pacote da Release e a pasta de publicação, publica e confere o que está no ar; `--voltar` repõe a versão anterior. Falta só anexar o pacote a uma nova Release, à mão.
 
 ## Como manter este arquivo
 Ao terminar uma etapa, mudar a situação com a data e atualizar o **▶ Próximo passo**. Ideia nova entra como linha na tabela, sem apagar as anteriores.

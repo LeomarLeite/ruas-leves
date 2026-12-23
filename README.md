@@ -4,14 +4,14 @@ Um arquivo pequeno de ruas por município do Brasil, para desenhar um mapa simpl
 
 *Lightweight per-city street files for Brazil, generated from OpenStreetMap, to draw a simple offline map. Docs are in Portuguese.*
 
-| Medida (geração de novembro de 2026) | Valor |
+| Medida (geração de dezembro de 2026) | Valor |
 |---|---|
 | Arquivos | 5.570 dos 5.571 municípios (Afuá, no Pará, ficou sem arquivo) |
-| Total | cerca de 119 MB |
+| Total | cerca de 120 MB |
 | Mediana por município | cerca de 13 KB |
 | Maior (São Paulo) | cerca de 1,6 MB |
 
-Cada arquivo tem só as **ruas de carro, os nomes, a mão única e a marca de rua sem asfalto**, com os cruzamentos preservados (dá para estimar distâncias pelas ruas): sem prédios, comércios, parques ou rios.
+Cada arquivo tem só as **ruas de carro, os nomes, a mão única e a marca de rua sem asfalto**, com os cruzamentos preservados (dá para estimar distâncias pelas ruas): sem prédios, comércios, parques ou rios. A lista completa de recursos e novidades está em [docs/recursos.md](docs/recursos.md).
 
 ## Baixar os arquivos prontos
 O pacote com o Brasil inteiro sai na aba **Releases** deste repositório. Os arquivos seguem a licença do OpenStreetMap: veja [DADOS.md](DADOS.md).
@@ -34,6 +34,8 @@ pip install -r requirements.txt
 3. **Conferir o resumo:** ele mostra o total, os maiores, o que mudou desde a última vez e avisa quando uma cidade perdeu muitas ruas.
 4. **Assinar:** `node ferramentas/assinar.mjs gerar-chaves` (uma vez); depois, com a chave privada na variável `RUAS_CHAVE`, `node ferramentas/assinar.mjs assinar saida`.
 5. **Publicar** no seu domínio: veja [publicar/](publicar/).
+
+**Tudo de uma vez, todo mês:** `python ferramentas/atualizar_tudo.py` baixa, gera, confere, assina, monta o pacote da Release, publica no seu domínio e confere o que ficou no ar, perguntando antes de cada passo importante. Instruções em [docs/atualizacao.md](docs/atualizacao.md).
 
 Testes: `python -m unittest discover -s testes` (usam dados inventados).
 
