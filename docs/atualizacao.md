@@ -70,7 +70,7 @@ Usa a geração que já existe, monta tudo e roda o `wrangler` com `--dry-run`: 
 - **O programa diz o que falta antes de começar** (chave, Node, configuração): resolva e rode de novo.
 - **O download não conferiu (MD5):** rode de novo; ele recomeça o arquivo.
 - **Quebrou depois da geração:** rode com `--sem-gerar`, sem refazer os 45 minutos.
-- **A conferência do que está no ar não bate:** o programa avisa quais arquivos diferem. Rode `--voltar` para repor a versão anterior e investigue.
+- **A conferência do que está no ar não bate:** logo depois de publicar, a Cloudflare ainda está espalhando os arquivos, então o programa tenta de novo a cada 20 segundos, por até 4 minutos. Só se continuar diferente ele avisa quais arquivos diferem; aí rode `--voltar` para repor a versão anterior e investigue.
 - **O índice antigo continua aparecendo:** o índice fica até 1 hora em cache para quem já o abriu. O programa confere sem o cache.
 - **A memória acabou:** feche os outros programas e rode de novo com `--sem-gerar` só se a geração já tinha terminado; senão, refaça a geração.
 

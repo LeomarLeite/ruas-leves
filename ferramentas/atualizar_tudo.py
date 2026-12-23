@@ -47,6 +47,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LOST_RATIO = 0.8  # uma cidade com menos de 80% das ruas de antes merece atenção
 SAMPLE = 30  # cidades conferidas no ar
+TRIES = 12  # a Cloudflare leva um tempo para espalhar os arquivos novos: até 12 x 20 s
+PAUSE = 20
 AGENT = {"User-Agent": "ruas-leves"}
 
 
@@ -225,6 +227,20 @@ def verify_live(base_url: str, out: str, sample: int = SAMPLE) -> list:
     return problems
 
 
+def wait_for_live(base_url: str, out: str, tries: int = TRIES, pause: float = PAUSE, check=None, sleep=time.sleep) -> list:
+    """Confere o que está no ar, tentando de novo enquanto a publicação ainda se espalha."""
+    check = check or verify_live
+    problems = []
+    for attempt in range(1, tries + 1):
+        problems = check(base_url, out)
+        if not problems:
+            return []
+        if attempt < tries:
+            print(f"  ainda não confere (tentativa {attempt} de {tries}); nova tentativa em {pause:.0f} s", flush=True)
+            sleep(pause)
+    return problems
+
+
 def deploy(root: str, dry: bool) -> None:
     command = [shutil.which("npx"), "wrangler", "deploy", "--config", os.path.join("publicar", "wrangler.jsonc")]
     if dry:
@@ -335,10 +351,9 @@ def main(argv=None) -> int:
         print("\nEnsaio terminado: nada foi para o ar.")
         return 0
     say("6/6 Conferindo o que está no ar")
-    time.sleep(5)
-    errors = verify_live(f"https://{domain}/v1", args.saida)
+    errors = wait_for_live(f"https://{domain}/v1", args.saida)
     if errors:
-        print("O QUE ESTÁ NO AR NÃO CONFERE:")
+        print(f"O QUE ESTÁ NO AR NÃO CONFERE, mesmo depois de {TRIES * PAUSE / 60:.0f} minutos de espera:")
         for error in errors:
             print(f"  - {error}")
         print("Rode de novo a conferência com --sem-gerar ou volte com --voltar.")
