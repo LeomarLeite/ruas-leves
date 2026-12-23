@@ -125,5 +125,20 @@ class Live(unittest.TestCase):
             self.assertIn("2.ruas.gz", problems[0])
 
 
+class Wait(unittest.TestCase):
+    def test_retries_until_it_matches(self):
+        answers = [["ainda diferente"], ["ainda diferente"], []]
+        pauses = []
+        result = tudo.wait_for_live("u", "o", tries=5, pause=7, check=lambda *_: answers.pop(0), sleep=pauses.append)
+        self.assertEqual(result, [])
+        self.assertEqual(pauses, [7, 7])
+
+    def test_gives_up_with_the_last_problems(self):
+        pauses = []
+        result = tudo.wait_for_live("u", "o", tries=3, pause=1, check=lambda *_: ["x"], sleep=pauses.append)
+        self.assertEqual(result, ["x"])
+        self.assertEqual(len(pauses), 2)  # não espera depois da última tentativa
+
+
 if __name__ == "__main__":
     unittest.main()
