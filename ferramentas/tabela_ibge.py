@@ -4,10 +4,10 @@
 # https://mozilla.org/MPL/2.0/.
 """Monta a tabela de municípios que o gerador usa (código, nome, estado e posição da sede).
 
-A tabela não vem no repositório: baixe você mesmo o pacote "Localidades do Brasil" do IBGE
-(arquivo Localidades_Brasil_gpkg.zip, em
+A tabela pronta está em tabela/municipios.json. Para refazê-la, baixe o pacote "Localidades do
+Brasil" do IBGE (arquivo Localidades_Brasil_gpkg.zip, em
 https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/),
-confira os termos de uso do IBGE, extraia o .gpkg e rode:
+extraia o .gpkg e rode:
 
     python ferramentas/tabela_ibge.py <arquivo.gpkg> tabela/municipios.json
 """

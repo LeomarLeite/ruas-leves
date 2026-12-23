@@ -25,7 +25,7 @@ Ter **o próprio mapa de ruas**: arquivos pequenos por município, que qualquer 
 | 4 | Testes automáticos no GitHub | os testes rodam a cada envio | a fazer |
 | 5 | Avisar quando houver mudança | um comando (ou tarefa agendada) diz se a origem mudou, sem baixar tudo | a fazer |
 | 6 | Retomar download interrompido | continuar mesmo depois de fechar o programa | a fazer |
-| 7 | Pendências dos dados | Afuá (PA) sem arquivo investigado; termos de uso da base do IBGE conferidos | a fazer. Consulta de 23/12/2026: a pasta de Localidades do IBGE não traz licença (só "arquivos públicos"); falta confirmar a regra de reutilização antes de distribuir a tabela de municípios |
+| 7 | Pendências dos dados | Afuá (PA) sem arquivo investigado; termos de uso da base do IBGE conferidos | Afuá: a fazer. Tabela do IBGE: decisão de 23/12/2026 de distribuí-la com crédito ao IBGE, com base na política de dados abertos (Decreto nº 8.777/2016); a pasta de Localidades não traz licença escrita e não houve confirmação do IBGE |
 | 8 | Divulgação | tópicos no repositório e doações pelo GitHub Sponsors (o download segue grátis) | a fazer |
 | 9 | Fontes independentes | leitor da origem separado do gravador, com a fonte atual sem mudança no resultado | a fazer |
 | 10 | Segunda fonte | avaliar licença e qualidade (ex.: Faces de Logradouros do IBGE, Overture Maps) e comparar com a atual | depende da 9 |

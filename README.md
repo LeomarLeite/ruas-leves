@@ -27,8 +27,8 @@ source .venv/bin/activate          # no Windows (PowerShell): .venv\Scripts\Acti
 pip install -r requirements.txt
 ```
 
-1. **Tabela de municípios** (uma vez): baixe o pacote "Localidades do Brasil" do IBGE e rode
-   `python ferramentas/tabela_ibge.py <arquivo.gpkg> tabela/municipios.json`. A tabela não vem no repositório; confira os termos de uso do IBGE.
+1. **Tabela de municípios:** já vem em [tabela/municipios.json](tabela/municipios.json) (código, nome, estado e sede dos 5.571 municípios, derivada de dados do IBGE; veja [DADOS.md](DADOS.md)). Para refazê-la, baixe o pacote "Localidades do Brasil" do IBGE e rode
+   `python ferramentas/tabela_ibge.py <arquivo.gpkg> tabela/municipios.json`.
 2. **Gerar:** `python ferramentas/atualizar.py tabela/municipios.json extratos saida`
    Baixa as cinco regiões (cerca de 2 GB), confere cada arquivo e gera tudo. Levou cerca de 45 minutos num computador comum. Os extratos ficam na pasta; com `--apagar`, são removidos no fim.
 3. **Conferir o resumo:** ele mostra o total, os maiores, o que mudou desde a última vez e avisa quando uma cidade perdeu muitas ruas.
